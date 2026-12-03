@@ -1,23 +1,25 @@
-# source: tftactics.gg · 2026-12-02
-S | Beach Pop Renegades | Taric, Illaoi, Renekton, Graves, Yuumi, Zac, Pyke, Taliyah
+# source: tftactics.gg · 2026-12-03
 S | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
-S | Composer Prodigies | Lux, Malzahar, Ekko, Braum, Alune, Dr_mundo, Baron_nashor
 S | Jazz Hitmakers | Annie, Lucian, Braum, Galio, Jinx, Mel, Shyvana, Yuumi
-S | KDA Trickshots | Lillia, Gragas, Samira, Braum, Draven, Kaisa, Leona, Twisted_fate
-S | Pentakill Swiftstrikers | Olaf, Bard, Galio, Swain, Kayle, Locke, Mel, Yorick
+S | Beach Pop Juggernauts | Olaf, Taric, Graves, Kayle, Locke, Yorick, Zac, Pyke
+S | Choreography Slayers | Kayn, Camille, Amumu, Briar, Viego, Yasuo, Yone, Nidalee
+S | Composer Prodigies | Lux, Braum, Ekko, Malzahar, Alune, Dr_mundo, Baron_nashor
 S | Pentakill Trickshots | Gnar, Braum, Draven, Kaisa, Viego, Yone, Yorick, Twisted_fate
 S | Rock Trickshots | Olaf, Varus, Camille, Swain, Locke, Vayne, Yorick, Pyke
 S | Synthwave Choreographers | Lucian, Galio, Ksante, Swain, Ahri, Garen, Leona, Mel
 S | Axe Crescendo | Olaf, Taric, Annie, Karthus, Graves, Yorick, Zac, Vi
 S | Lifeguard on Duty | Taric, Zoe, Ashe, Renekton, Swain, Graves, Zac, Taliyah
 S | Punch Line | Kayn, Sett, Ezreal, Ksante, Alune, Leona, Yone, Aphelios
+A | Hyperpop Arcanists | Kobuko, Ziggs, Lulu, Seraphine, Tristana, Swain, Garen, Teemo
+A | KDA Trickshots | Lillia, Gragas, Samira, Braum, Draven, Kaisa, Leona, Twisted_fate
+A | Pentakill Swiftstrikers | Olaf, Bard, Galio, Swain, Kayle, Locke, Mel, Yorick
 A | Beach Pop Choreographers | Taric, Viego, Syndra, Ahri, Garen, Yone, Zac, Nidalee
+A | Beach Pop Renegades | Taric, Illaoi, Renekton, Graves, Yuumi, Zac, Pyke, Taliyah
 A | EDM Swiftstrikers | Yunara, Ziggs, Annie, Jax, Seraphine, Tibbers, Alistar, Vi
 A | Gu Feng Hitmaker | Alistar, Alune, Wukong, Xayah, Dr_mundo, Janna, Lee_sin, Miss_fortune
 A | Heartsteel | Kayn, Sett, Ezreal, Ksante, Alune, Leona, Yone, Aphelios
 A | Heartsteel Managers | Lux, Ekko, Ksante, Malzahar, Alune, Leona, Aphelios, Dr_mundo
 A | Heartsteel Slayers | Kayn, Camille, Briar, Ksante, Viego, Garen, Yasuo, Yone
-A | Hyperpop Arcanists | Kobuko, Ziggs, Lulu, Seraphine, Tristana, Swain, Garen, Teemo
 A | Illbeats Trickshots | Illaoi, Braum, Draven, Ekko, Yorick, Yuumi, Zac, Twisted_fate
 A | Ionic Spark Hitmakers | Elise, Yunara, Lucian, Galio, Jinx, Shyvana, Gwen, Nunu
 A | Ionic Spark Renegades | Elise, Olaf, Annie, Swain, Aurora, Shyvana, Gwen, Pyke
