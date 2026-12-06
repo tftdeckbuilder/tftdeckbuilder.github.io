@@ -1,4 +1,4 @@
-# source: tftactics.gg · 2026-12-05
+# source: tftactics.gg · 2026-12-06
 S | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
 S | Synthwave Choreographers | Lucian, Galio, Ksante, Swain, Ahri, Garen, Leona, Mel
 S | Beach Pop Juggernauts | Olaf, Taric, Graves, Vayne, Yorick, Zac, Pyke, Twisted_fate
