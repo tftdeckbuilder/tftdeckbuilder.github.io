@@ -1,4 +1,4 @@
-# source: tftactics.gg · 2026-12-07
+# source: tftactics.gg · 2026-12-08
 S | Beach Pop Juggernauts | Olaf, Taric, Graves, Vayne, Yorick, Zac, Pyke, Twisted_fate
 S | Beach Pop Swiftstrikers | Taric, Ziggs, Annie, Ashe, Lulu, Syndra, Yorick, Zac
 S | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
