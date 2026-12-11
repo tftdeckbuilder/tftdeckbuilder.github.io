@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -8,6 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 
 <title>Jazz Amp</title>
+<meta name="claude:search" content="TFT 롤토체스 세트 19용 재즈 시너지 덱 빌더. 유닛, 시너지, 레벨과 최소 조건을 고르면 고유 아닌 활성 특성이 가장 많은 조합을 추천하고, 덱을 즐겨찾기로 저장해 다시 볼 수 있다. 어두운 보라 바탕에 핑크 강조, 챔피언 초상화와 3신기 아이템 아이콘.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -157,6 +158,17 @@ details.pool>summary small{font-weight:400;color:var(--mute);font-size:12px}
 .pn{font-size:12px;margin-top:2px;max-width:66px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .deck:not(.top) .pt{width:52px}.deck:not(.top) .pimg{width:52px;height:52px}.deck:not(.top) .its img,.deck:not(.top) .its i{width:17px;height:17px}.deck:not(.top) .its{height:17px}.deck:not(.top) .pn{font-size:11.5px;max-width:56px}
 .busy{opacity:.55;transition:opacity .15s}
+.num{width:64px;font:600 15px "Space Grotesk",sans-serif;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.num:disabled{opacity:.4}.num:focus{outline:2px solid var(--acc);outline-offset:1px}
+.tabs{display:flex;gap:6px;margin-bottom:2px}
+.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.tabs button b{font-family:"Space Grotesk",sans-serif;margin-left:2px}
+#favs{display:flex;flex-direction:column;gap:10px}#favs[hidden]{display:none}
+#best[hidden],#alts[hidden]{display:none}
+.btn.fav{min-width:34px;font-size:15px;line-height:1;padding:4px 8px;color:var(--mute)}
+.btn.fav.on{color:var(--acc);border-color:var(--acc);background:var(--accSoft)}
+.fdate{font-size:11.5px;color:var(--mute)}
 .ut{position:absolute;left:0;top:0;z-index:1;font:700 9px/13px "Noto Sans KR",sans-serif;padding:0 3px;border-bottom-right-radius:5px;color:#fff;letter-spacing:-.03em}
 .ut+.ut{top:13px}
 .ut-h{background:#e0463c}.ut-a{background:#d98a1c}.ut-m{background:#3b7be0}
@@ -236,6 +248,7 @@ details.pool>summary small{font-weight:400;color:var(--mute);font-size:12px}
       <div class="opt" title="팀 인원"><span class="lab">레벨</span><div class="seg" id="lvSeg"></div></div>
       <div class="opt" title="이 단계 이상인 팀만 (점수엔 영향 없음)"><span class="lab">재즈 최소</span><div class="seg" id="jzSeg"></div></div>
       <div class="opt" title="탱커가 이 수 이상인 팀만"><span class="lab">탱커 최소</span><div class="seg" id="tkSeg"></div></div>
+      <div class="opt" title="코스트 합이 이 값 이상인 팀만"><span class="lab">코스트 최소</span><button type="button" class="sw" id="swCost" role="switch" aria-checked="false" aria-label="코스트 최소 사용"></button><input id="costMin" class="num" type="number" inputmode="numeric" min="0" max="80" step="1" value="30" aria-label="최소 코스트" disabled></div>
       <div class="opt" title="7코스트 중 스미치만 후보에 넣기 (내셔 남작, 라칸, 소나는 필수로 넣을 때만)"><span class="lab">스미치</span><button type="button" class="sw" id="swSm" role="switch" aria-checked="true" aria-label="스미치 포함"></button></div>
       <div class="opt" title="해금이 까다로운 룰루, 트리스타나를 후보에서 빼기"><span class="lab">룰루·트타 제외</span><button type="button" class="sw" id="swLT" role="switch" aria-checked="true" aria-label="룰루, 트리스타나 제외"></button></div>
       <div class="opt" title="징크스, 자크, 쓰레쉬 등 32명"><span class="lab">해금 유닛</span><button type="button" class="sw" id="swLock" role="switch" aria-checked="true" aria-label="해금 유닛 포함"></button></div>
@@ -249,9 +262,11 @@ details.pool>summary small{font-weight:400;color:var(--mute);font-size:12px}
     <div class="legend">검색창에서 앞에 -를 붙이면 제외(-아리). 필수로 넣은 유닛은 스위치와 상관없이 들어갑니다. 내셔 남작, 라칸, 소나는 필수로 넣을 때만 씁니다. 소나는 필수로 넣으면 밴드(HEARTSTEEL, Ionic Spark, K/DA, 펜타킬, True Damage)를 고를 수 있고, 자동이면 가장 좋은 밴드를 찾습니다. 해금 유닛 초상화에 마우스를 1초 올려 두면 해금 조건이 나오고, 초상화를 꾹 누르면 원본 그림과 정보가 크게 뜹니다. 초상화 왼쪽 위 치감·방깎·마깎 = 치유 감소, 방어력 감소, 마법 저항력 감소 스킬. 결과 덱의 스미치를 누르면 그 덱으로 스미치를 해금하는 방법을 보여 줍니다. 탱커 = 3신기가 탱커 템인 유닛과 엘리스, 케넨, 릴리아, 올라프, 레넥톤, 세트.</div>
   </details>
   <main class="stage" id="stage">
+    <div class="tabs" role="tablist"><button type="button" data-tab="r" aria-pressed="true">추천 덱</button><button type="button" data-tab="f" aria-pressed="false">★ 즐겨찾기 <b id="favN">0</b></button></div>
     <div class="djbusy" aria-hidden="true"><span class="dj"><img data-art="dj1" alt=""><img data-art="dj2" alt=""><img data-art="dj3" alt=""></span>믹싱 중…</div>
     <div id="best"><div class="state"><span class="dj"><img data-art="dj1" alt=""><img data-art="dj2" alt=""><img data-art="dj3" alt=""></span><div><b>덱 믹싱 중…</b><p>활성 특성이 가장 많은 조합을 찾고 있어요.</p></div></div></div>
     <div id="alts"></div>
+    <div id="favs" hidden></div>
   </main>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
@@ -316,6 +331,10 @@ function solve(opt){
   }
   const NU=NONUNIQ.length, isNU=new Uint8Array(NT); for(const t of NONUNIQ) isNU[t]=1;
   const jazzTotal=jazzUnits.filter(u=>!isVar(u)).length;
+  const cmin=opt.minCost|0;
+  const costDesc=cands.filter(u=>!isVar(u)).map(u=>u.cost).concat(cands.some(isVar)?[7]:[]).sort((a,b)=>b-a);
+  const topCost=n=>{ let t=0; for(let k=0;k<n&&k<costDesc.length;k++) t+=costDesc[k]; return t; };
+  if (cmin && topCost(size)<cmin) throw new Error(`코스트 ${cmin} 이상은 레벨 ${size}로 만들 수 없습니다 (후보로 최대 ${topCost(size)}).`);
   const tmin=opt.minTank|0, tankTotal=cands.filter(u=>u.tank&&!isVar(u)).length;
   if (tmin>size) throw new Error(`최소 탱커 ${tmin}명이 레벨 ${size}보다 많습니다.`);
   if (tmin>tankTotal) throw new Error(`최소 탱커 ${tmin}명인데 후보 탱커는 ${tankTotal}명뿐입니다. 제외나 해금 스위치를 확인하세요.`);
@@ -348,6 +367,7 @@ function solve(opt){
         inc(c,i,1);
         let okk=true, rp=0, def=0;
         if (jmin){ const need=jmin-c[J]; if (need>0 && (need>left || need>jazzTotal-c[J])) okk=false; }
+        if (cmin && s.cost+U[i].cost+topCost(left)<cmin) okk=false;
         if (tmin){ const tk2=s.tk+(U[i].tank?1:0), need=tmin-tk2; if (need>0 && (need>left || need>tankTotal-tk2)) okk=false; }
         if (okk) for (const r of REQ){ const v=c[r.t]; if (v>=r.cap){ okk=false; break; } const d=Math.ceil(Math.max(0,r.need-v)/r.w); if(d>def) def=d; rp+=Math.min(v,r.need)/r.w; }
         inc(c,i,-1);
@@ -366,7 +386,7 @@ function solve(opt){
   const T1=(typeof performance!=='undefined'?performance.now():Date.now());
   // 순위: 활성 특성 수 → 코스트 합 → 탱커 수
   const keyOf=s=>s.act*1e5+s.cost*100+s.tk;
-  let finals=beam.filter(s=>s.u.length===size && s.tk>=tmin && jazzOkC(s.c) && reqOkC(s.c)).sort((a,b)=>keyOf(b)-keyOf(a));
+  let finals=beam.filter(s=>s.u.length===size && s.tk>=tmin && s.cost>=cmin && jazzOkC(s.c) && reqOkC(s.c)).sort((a,b)=>keyOf(b)-keyOf(a));
   // 결과 후보 모음(해시로 중복 제거) + 1명·2명 교체 다듬기
   const pool=new Map(); for(const s of finals.slice(0,300)) pool.set(s.h,s);
   const pinK=new Set(pinVar.map(u=>u.key));
@@ -377,7 +397,7 @@ function solve(opt){
     const c=new Uint8Array(s.c); const L=s.u;
     const free=L.map((x,k)=>k).filter(k=>!pinK.has(U[L[k]].key));
     const outs=free.map(k=>[k]); if(two) for(let a=0;a<free.length;a++) for(let b=a+1;b<free.length;b++) outs.push([free[a],free[b]]);
-    const chk=(act,cost,tk,h,mk)=>{ evals++; const key=act*1e5+cost*100+tk; if(key<collectMin&&key<=bestKey) return; if(tk<tmin||!jazzOkC(c)||!reqOkC(c)) return; if(key>=collectMin && !pool.has(h)) pool.set(h,mkState(mk())); if(key>bestKey){ bestKey=key; best=mk(); } };
+    const chk=(act,cost,tk,h,mk)=>{ evals++; const key=act*1e5+cost*100+tk; if(key<collectMin&&key<=bestKey) return; if(tk<tmin||cost<cmin||!jazzOkC(c)||!reqOkC(c)) return; if(key>=collectMin && !pool.has(h)) pool.set(h,mkState(mk())); if(key>bestKey){ bestKey=key; best=mk(); } };
     for (const o of outs){
       const rest=L.filter((x,k)=>!o.includes(k)); const rs={u:rest,g:rest.reduce((g,i)=>g|1<<GID[i],0)};
       let cost=s.cost, h=s.h, tk=s.tk; for(const k of o){ inc(c,L[k],-1); cost-=U[L[k]].cost; h-=RH[L[k]]; if(U[L[k]].tank) tk--; }
@@ -455,12 +475,15 @@ function smeechHelp(units, opt){
   const baseAct=actOf(baseCnt);
   return {n, baseAct, opts:pick.map(o=>{ const c=new Uint8Array(baseCnt); for(const u of o.rem) inc(c,u,-1); for(const u of o.add) inc(c,u,1); const on=NONUNIQ.filter(t=>c[t]>=BP0[t] && !(baseCnt[t]>=BP0[t])).map(t=>TRAITS[t][0]); const lost=NONUNIQ.filter(t=>baseCnt[t]>=BP0[t] && !(c[t]>=BP0[t])).map(t=>TRAITS[t][0]); return {...o,on,lost}; })};
 }
+
+// 저장해 둔 덱(즐겨찾기)을 결과와 같은 모양으로
+function teamOf(units){ const c=new Uint8Array(NT); let cost=0; for(const i of units){ for(const t of U[i].tr) c[t]+=TW[t]; cost+=U[i].cost; } const st={units:units.slice(),counts:c,cost,n:units.length}; st.e=evalCounts(c); return st; }
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BYKEY={}; U.forEach(u=>{ if(!u.band) BYKEY[u.key]=u; });
-const ST={lv:8, jz:2, tk:0, smeech:true, noLT:true, sona:'auto', allowLock:true, pin:[], ban:[], req:[], q:''};   // req: [{t, need}] 필수 시너지
-try{ const j=JSON.parse(localStorage.getItem('jazz19')||'{}'); for(const k of ['lv','jz','tk','noLT','allowLock']) if(j[k]!==undefined) ST[k]=j[k]; if(j.v>=2&&j.smeech!==undefined) ST.smeech=!!j.smeech; if(j.sona==='auto'||SONA_BANDS.includes(j.sona)) ST.sona=j.sona; if(Array.isArray(j.pin)) ST.pin=j.pin.filter(k=>BYKEY[k]); if(Array.isArray(j.ban)) ST.ban=j.ban.filter(k=>BYKEY[k]); if(Array.isArray(j.req)) ST.req=j.req.filter(r=>r&&TRAITS[r.t]&&r.need>0); }catch(e){}
-const save=()=>{ try{ localStorage.setItem('jazz19',JSON.stringify({v:2,lv:ST.lv,jz:ST.jz,tk:ST.tk,smeech:ST.smeech,noLT:ST.noLT,sona:ST.sona,allowLock:ST.allowLock,pin:ST.pin,ban:ST.ban,req:ST.req})); }catch(e){} };
+const ST={lv:8, jz:2, tk:0, costOn:false, costMin:30, smeech:true, noLT:true, sona:'auto', allowLock:true, pin:[], ban:[], req:[], q:''};   // req: [{t, need}] 필수 시너지
+try{ const j=JSON.parse(localStorage.getItem('jazz19')||'{}'); for(const k of ['lv','jz','tk','costOn','costMin','noLT','allowLock']) if(j[k]!==undefined) ST[k]=j[k]; if(j.v>=2&&j.smeech!==undefined) ST.smeech=!!j.smeech; if(j.sona==='auto'||SONA_BANDS.includes(j.sona)) ST.sona=j.sona; if(Array.isArray(j.pin)) ST.pin=j.pin.filter(k=>BYKEY[k]); if(Array.isArray(j.ban)) ST.ban=j.ban.filter(k=>BYKEY[k]); if(Array.isArray(j.req)) ST.req=j.req.filter(r=>r&&TRAITS[r.t]&&r.need>0); }catch(e){}
+const save=()=>{ try{ localStorage.setItem('jazz19',JSON.stringify({v:2,lv:ST.lv,jz:ST.jz,tk:ST.tk,costOn:ST.costOn,costMin:ST.costMin,smeech:ST.smeech,noLT:ST.noLT,sona:ST.sona,allowLock:ST.allowLock,pin:ST.pin,ban:ST.ban,req:ST.req})); }catch(e){} };
 const cc=c=>`--cc:var(--c${c})`;
 function seg(el,vals,cur,lab,on){
   el.innerHTML=vals.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${lab(v)}</button>`).join('');
@@ -470,6 +493,7 @@ function renderCtl(){
   seg($('#lvSeg'),[5,6,7,8,9,10],ST.lv,v=>v,v=>{ST.lv=v;changed();});
   seg($('#jzSeg'),[0,2,3,4],ST.jz,v=>v?v:'끔',v=>{ST.jz=v;changed();});
   seg($('#tkSeg'),[0,1,2,3,4],ST.tk,v=>v?v:'끔',v=>{ST.tk=v;changed();});
+  $('#swCost').setAttribute('aria-checked',ST.costOn); $('#costMin').disabled=!ST.costOn; if(document.activeElement!==$('#costMin')) $('#costMin').value=ST.costMin;
   $('#swSm').setAttribute('aria-checked',ST.smeech); $('#swLT').setAttribute('aria-checked',ST.noLT); $('#swLock').setAttribute('aria-checked',ST.allowLock);
   const sb=$('#sonaBox'); sb.hidden=!ST.pin.includes('Sona'); if(!sb.hidden){ const v=['auto',...SONA_BANDS]; $('#sonaSeg').innerHTML=v.map(b=>`<button type="button" data-b="${esc(b)}" aria-pressed="${b===ST.sona}">${b==='auto'?'자동':esc(b)}</button>`).join(''); }
   const chips=ST.req.map(r=>`<span class="chip req" title="필수 시너지 — 정확히 이 단계 (다음 단계로 넘지 않음)"><b>${r.need}</b>${esc(TRAITS[r.t][0])}<button type="button" class="x" data-r="${r.t}" aria-label="빼기">×</button></span>`).concat(ST.pin.map(k=>`<span class="chip pin" style="${cc(BYKEY[k].cost)}">${esc(BYKEY[k].name)}<button type="button" class="x" data-k="${k}" aria-label="빼기">×</button></span>`))
@@ -524,23 +548,51 @@ function teamCode(keys){ const us=[...new Set(keys)].map(k=>BYKEY[k]).filter(u=>
 function parseTeamCode(s){ const m=String(s||'').trim().match(/^02([0-9a-fA-F]{30})(TFTSet\d+)$/); if(!m) return {error:'팀 코드 형식이 아닙니다 (02…TFTSet19).'}; if(m[2]!=='TFTSet19') return {error:m[2]+' 코드입니다. 세트 19 코드만 읽습니다.'}; const keys=[]; for(let i=0;i<30;i+=3){ const v=parseInt(m[1].slice(i,i+3),16); if(v&&CODE2KEY[v]&&!keys.includes(CODE2KEY[v])) keys.push(CODE2KEY[v]); } return keys.length?{keys}:{error:'코드에서 유닛을 찾지 못했습니다.'}; }
 async function copyCode(code,btn){ let ok=false; try{ await navigator.clipboard.writeText(code); ok=true; }catch(e){} if(ok){ const t=btn.textContent; btn.textContent='복사됨'; setTimeout(()=>btn.textContent=t,1200); } else { $('#codeIn').value=code; $('#codeIn').focus(); $('#codeIn').select(); $('#msg').className='msg'; $('#msg').textContent='자동 복사가 막혀 있어 위 칸에 코드를 넣어 두었습니다. Ctrl+C로 복사하세요.'; } }
 function tile(u,k){
-  const sm=u.key==='Smeech'&&k!==undefined;
+  const sm=u.key==='Smeech'&&k!==undefined&&k!==null;
   return `<div class="pt ${ST.pin.includes(u.key)?'pin':''} ${sm?'smk':''}" style="${cc(u.cost)}" ${sm?`data-sm="${k}" role="button" tabindex="0" aria-label="스미치 해금 도우미 열기"`:''} ${u.lock?`data-tip="${u.key}"`:`title="${esc(u.name+' · '+u.traits.join(' · '))}"`}>
     <div class="pimg" data-pk="${u.key}"><img src="${portrait(u)}" alt="">${utilTag(u)}<span class="cost">${u.cost}</span>${u.lock?`<span class="lk">${sm?'해금 도우미':'해금'}</span>`:''}</div>
     <div class="its">${u.bis.map(n=>ITEM_IMG[n]?`<img src="${ITEM_IMG[n]}" data-it="${esc(n)}" alt="${esc(n)}" title="${esc(n)}">`:`<i title="${esc(n)}">${esc(n[0])}</i>`).join('')}</div>
     <div class="pn">${esc(shortName(u))}</div></div>`;
 }
-function renderResult(r, ms){
-  LAST=r.teams;
-  if (!r.teams.length){ $('#best').innerHTML=`<div class="state err"><img src="${ART.pout}" alt=""><div><b>조건을 다 채우는 팀이 없어요</b><p>레벨을 올리거나 필수 시너지 · 필수 유닛 · 제외, 재즈 단계를 줄여 보세요.</p></div></div>`; $('#alts').innerHTML=''; return; }
-  const row=(s,k)=>`<div class="deck ${k?'':'top'}">${k?'':`<img class="peace" src="${ART.peace}" alt="">`}
-    <div class="dl"><span class="rk">${k+1}</span><div class="sc"><b>${s.e.act}</b><span>개 특성</span></div>
+// 덱 한 줄. id: 결과 r0~r7, 즐겨찾기 f0~
+const deckOf=id=>(id[0]==='f'?FAVS:LAST)[+id.slice(1)];
+function deckRow(s,id,top,extra){
+  const fk=favKey(s.units), on=FAVKEYS.has(fk);
+  return `<div class="deck ${top?'top':''}">${top?`<img class="peace" src="${ART.peace}" alt="">`:''}
+    <div class="dl"><span class="rk">${id[0]==='f'?'★':(+id.slice(1)+1)}</span><div class="sc"><b>${s.e.act}</b><span>개 특성</span></div>
       <div class="dm"><div class="m2"><b>${s.cost}</b><span>코스트</span></div><div class="m3"><b>${s.units.filter(i=>U[i].tank).length}</b><span>탱커</span></div></div>
-      <div class="acts"><button type="button" class="btn" data-code="${k}">팀 코드</button><button type="button" class="btn" data-pinall="${k}">필수로</button></div></div>
-    <div class="dr"><div class="traits">${traitChips(s,!!k)}</div><div class="board">${sortUnits(s).map(x=>tile(x,k)).join('')}</div><div class="smh" id="smh${k}" hidden></div></div></div>`;
-  $('#best').innerHTML=row(r.teams[0],0)+`<div class="msg calc">계산 ${(ms/1000).toFixed(1)}초 · 후보 ${r.nCand}명</div>`;
-  $('#alts').innerHTML=r.teams.slice(1).map((s,k)=>row(s,k+1)).join('');
+      <div class="acts"><button type="button" class="btn fav ${on?'on':''}" data-fav="${id}" aria-pressed="${on}" title="${on?'즐겨찾기에서 빼기':'즐겨찾기에 저장'}">${on?'★':'☆'}</button><button type="button" class="btn" data-code="${id}">팀 코드</button><button type="button" class="btn" data-pinall="${id}">필수로</button></div>${extra||''}</div>
+    <div class="dr"><div class="traits">${traitChips(s,!top)}</div><div class="board">${sortUnits(s).map(x=>tile(x,id)).join('')}</div><div class="smh" id="smh${id}" hidden></div></div></div>`;
 }
+let LASTMS=0, LASTN=0;
+function renderResult(r, ms){
+  LAST=r.teams; LASTMS=ms; LASTN=r.nCand;
+  if (!r.teams.length){ $('#best').innerHTML=`<div class="state err"><img src="${ART.pout}" alt=""><div><b>조건을 다 채우는 팀이 없어요</b><p>레벨을 올리거나 필수 시너지 · 필수 유닛 · 제외, 재즈·탱커·코스트 최소를 줄여 보세요.</p></div></div>`; $('#alts').innerHTML=''; return; }
+  $('#best').innerHTML=deckRow(r.teams[0],'r0',true)+`<div class="msg calc">계산 ${(ms/1000).toFixed(1)}초 · 후보 ${r.nCand}명</div>`;
+  $('#alts').innerHTML=r.teams.slice(1).map((s,k)=>deckRow(s,'r'+(k+1),false)).join('');
+}
+// 즐겨찾기: localStorage 'jazz19fav' = [{k:[유닛 key…], b:소나 밴드, t:저장 시각}]
+let FAVS=[], FAVRAW=[], FAVKEYS=new Set();
+const favKey=units=>units.map(i=>U[i].key+(U[i].band?'@'+U[i].band:'')).sort().join(',');
+function loadFav(){ try{ const a=JSON.parse(localStorage.getItem('jazz19fav')||'[]'); FAVRAW=Array.isArray(a)?a:[]; }catch(e){ FAVRAW=[]; } syncFav(); }
+function saveFav(){ try{ localStorage.setItem('jazz19fav',JSON.stringify(FAVRAW)); }catch(e){} syncFav(); }
+function favUnits(f){ return f.k.map(k=>k==='Sona'?U.find(u=>u.key==='Sona'&&u.band===(f.b||'K/DA')):BYKEY[k]).filter(Boolean).map(u=>u.i); }
+function syncFav(){ FAVS=FAVRAW.map(f=>{ const s=teamOf(favUnits(f)); s.t=f.t; return s; }); FAVKEYS=new Set(FAVS.map(s=>favKey(s.units))); $('#favN').textContent=FAVS.length; }
+function toggleFav(id){
+  const s=deckOf(id); if(!s) return; const fk=favKey(s.units);
+  if (FAVKEYS.has(fk)) FAVRAW=FAVRAW.filter((f,i)=>favKey(FAVS[i].units)!==fk);
+  else { const sv=s.units.map(i=>U[i]).find(u=>u.band); FAVRAW.unshift({k:s.units.map(i=>U[i].key),b:sv?sv.band:undefined,t:Date.now()}); }
+  saveFav(); renderFavs();
+  // 결과 쪽 별도 갱신
+  document.querySelectorAll('[data-fav]').forEach(b=>{ const d=deckOf(b.dataset.fav); if(!d) return; const on=FAVKEYS.has(favKey(d.units)); b.classList.toggle('on',on); b.textContent=on?'★':'☆'; b.setAttribute('aria-pressed',on); b.title=on?'즐겨찾기에서 빼기':'즐겨찾기에 저장'; });
+}
+function renderFavs(){
+  const box=$('#favs');
+  if (!FAVS.length){ box.innerHTML=`<div class="state"><img src="${ART.point}" alt=""><div><b>아직 즐겨찾은 덱이 없어요</b><p>추천 덱 왼쪽의 ☆를 누르면 여기에 저장돼요. 이 기기 브라우저에 저장됩니다.</p></div></div>`; return; }
+  const d=t=>{ if(!t) return ''; const x=new Date(t); return `<div class="fdate">${x.getMonth()+1}/${x.getDate()} 저장</div>`; };
+  box.innerHTML=FAVS.map((s,k)=>deckRow(s,'f'+k,false,d(s.t))).join('');
+}
+function showTab(t){ ST.tab=t; document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t)); $('#best').hidden=$('#alts').hidden=(t==='f'); $('#favs').hidden=(t!=='f'); if(t==='f') renderFavs(); }
 // 아이템 그림을 못 불러오면(오프라인 등) 글자로
 document.addEventListener('error',e=>{ const t=e.target; if(t&&t.tagName==='IMG'&&t.dataset&&t.dataset.it){ const i=document.createElement('i'); i.textContent=t.dataset.it[0]; i.title=t.dataset.it; t.replaceWith(i); } },true);
 let timer=0;
@@ -550,7 +602,7 @@ function run(){
   timer=setTimeout(()=>{
     const t0=performance.now();
     try{
-      const r=solve({size:ST.lv, jazzMin:ST.req.some(r=>r.t===J)?0:ST.jz, pin:new Set(ST.pin), ban:new Set(ST.ban), smeech:ST.smeech, noLT:ST.noLT, sonaBand:ST.sona, allowLock:ST.allowLock, req:ST.req, minTank:ST.tk, beam:1500, nRes:8});
+      const r=solve({size:ST.lv, jazzMin:ST.req.some(r=>r.t===J)?0:ST.jz, pin:new Set(ST.pin), ban:new Set(ST.ban), smeech:ST.smeech, noLT:ST.noLT, sonaBand:ST.sona, allowLock:ST.allowLock, req:ST.req, minTank:ST.tk, minCost:ST.costOn?ST.costMin:0, beam:1500, nRes:8});
       $('#msg').className='msg'; $('#msg').textContent='';
       renderResult(r, performance.now()-t0);
     }catch(err){ $('#msg').className='msg err'; $('#msg').textContent=err.message; $('#best').innerHTML=`<div class="state err"><img src="${ART.pout}" alt=""><div><b>계산할 수 없어요</b><p>${esc(err.message)}</p></div></div>`; $('#alts').innerHTML=''; }
@@ -563,12 +615,16 @@ $('#pinList').addEventListener('click',e=>{
   if (e.target.id==='clr'){ ST.pin=[]; ST.ban=[]; ST.req=[]; changed(); return; }
   const b=e.target.closest('.x'); if(!b) return; if(b.dataset.r!==undefined){ ST.req=ST.req.filter(r=>r.t!==+b.dataset.r); changed(); return; } const k=b.dataset.k; ST.pin=ST.pin.filter(x=>x!==k); ST.ban=ST.ban.filter(x=>x!==k); changed();
 });
-$('#stage').addEventListener('click',e=>{ const c=e.target.closest('[data-code]'); if(c){ const s=LAST[+c.dataset.code]; if(s) copyCode(teamCode(s.units.map(i=>U[i].key)),c); return; } });
+$('#stage').addEventListener('click',e=>{ const c=e.target.closest('[data-code]'); if(c){ const s=deckOf(c.dataset.code); if(s) copyCode(teamCode(s.units.map(i=>U[i].key)),c); return; } });
 $('#codeIn').addEventListener('keydown',e=>{ if(e.key==='Enter') loadCode(); });
 $('#codeIn').addEventListener('paste',()=>setTimeout(loadCode,0));
 $('#codeGo').addEventListener('click',loadCode);
 function loadCode(){ const r=parseTeamCode($('#codeIn').value); if(r.error){ $('#msg').className='msg err'; $('#msg').textContent=r.error; return; } ST.pin=r.keys; ST.ban=ST.ban.filter(k=>!ST.pin.includes(k)); if(ST.pin.length>ST.lv) ST.lv=ST.pin.length; $('#codeIn').value=''; changed(); $('#msg').textContent='팀 코드의 유닛 '+r.keys.length+'명을 필수로 넣었습니다.'; }
-$('#stage').addEventListener('click',e=>{ const b=e.target.closest('[data-pinall]'); if(!b) return; const s=LAST[+b.dataset.pinall]; if(!s) return; ST.pin=s.units.map(i=>U[i].key); const sv=s.units.map(i=>U[i]).find(u=>u.band); if(sv) ST.sona=sv.band; ST.ban=ST.ban.filter(k=>!ST.pin.includes(k)); if(ST.pin.length>ST.lv) ST.lv=ST.pin.length; changed(); });
+$('#stage').addEventListener('click',e=>{ const b=e.target.closest('[data-pinall]'); if(!b) return; const s=deckOf(b.dataset.pinall); if(!s) return; showTab('r'); ST.pin=s.units.map(i=>U[i].key); const sv=s.units.map(i=>U[i]).find(u=>u.band); if(sv) ST.sona=sv.band; ST.ban=ST.ban.filter(k=>!ST.pin.includes(k)); if(ST.pin.length>ST.lv) ST.lv=ST.pin.length; changed(); });
+$('#swCost').addEventListener('click',()=>{ ST.costOn=!ST.costOn; changed(); if(ST.costOn) $('#costMin').focus(); });
+let costT=0; $('#costMin').addEventListener('input',()=>{ const v=Math.max(0,Math.min(80,parseInt($('#costMin').value,10)||0)); clearTimeout(costT); costT=setTimeout(()=>{ if(v!==ST.costMin){ ST.costMin=v; changed(); } },400); });
+$('#stage').addEventListener('click',e=>{ const f=e.target.closest('[data-fav]'); if(f){ toggleFav(f.dataset.fav); } });
+document.querySelector('.tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(b) showTab(b.dataset.tab); });
 $('#swSm').addEventListener('click',()=>{ ST.smeech=!ST.smeech; changed(); });
 $('#swLT').addEventListener('click',()=>{ ST.noLT=!ST.noLT; changed(); });
 $('#sonaSeg').addEventListener('click',e=>{ const b=e.target.closest('[data-b]'); if(b){ ST.sona=b.dataset.b; changed(); } });
@@ -609,7 +665,7 @@ function miniU(u,cls){ return `<span class="mu ${cls}" style="${cc(u.cost)}" tit
 function openSmeech(k){
   const box=$('#smh'+k); if(!box) return;
   if(!box.hidden){ box.hidden=true; return; }
-  const s=LAST[k]; if(!s) return;
+  const s=deckOf(k); if(!s) return;
   const h=smeechHelp(s.units,{ban:new Set(ST.ban)});
   const head=`<div class="smh-h"><b>스미치 해금 도우미</b><span>레벨 ${h.n}에서 고유 아닌 특성 9개 활성. 스미치를 빼면 지금 <b>${h.baseAct}개</b>${h.baseAct>=9?' → 스미치 자리에 아무 유닛이나 넣어도 돼요':''}.</span><button type="button" class="x" data-smclose="${k}" aria-label="닫기">×</button></div>`;
   if(h.n<9){ box.innerHTML=head+'<p class="none">스미치 해금은 9레벨이 필요해요. 레벨 9 이상 덱에서 열어 주세요.</p>'; box.hidden=false; return; }
@@ -618,9 +674,9 @@ function openSmeech(k){
   box.innerHTML=head+(rows||'<p class="none">2명까지 바꿔서는 9개를 만들 수 없어요. 레벨을 올리거나 다른 덱을 보세요.</p>')+'<p class="none">넣는 유닛은 해금이 필요 없는 유닛만 씁니다. 해금되면 원래 덱으로 돌아가면 돼요.</p>';
   box.hidden=false;
 }
-$('#stage').addEventListener('click',e=>{ const c=e.target.closest('[data-smclose]'); if(c){ $('#smh'+c.dataset.smclose).hidden=true; return; } const t=e.target.closest('[data-sm]'); if(t){ hideTip(); openSmeech(+t.dataset.sm); } });
-$('#stage').addEventListener('keydown',e=>{ const t=e.target.closest&&e.target.closest('[data-sm]'); if(t&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); openSmeech(+t.dataset.sm); } });
-renderCtl(); renderPool(); run();
+$('#stage').addEventListener('click',e=>{ const c=e.target.closest('[data-smclose]'); if(c){ $('#smh'+c.dataset.smclose).hidden=true; return; } const t=e.target.closest('[data-sm]'); if(t){ hideTip(); openSmeech(t.dataset.sm); } });
+$('#stage').addEventListener('keydown',e=>{ const t=e.target.closest&&e.target.closest('[data-sm]'); if(t&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); openSmeech(t.dataset.sm); } });
+loadFav(); renderCtl(); renderPool(); run();
 /* ── 검색창: 유닛(필수) · -유닛(제외) · 시너지+숫자(필수 시너지: 매니저3 · 3매니저 · 매니저 3 필수) · 팀 코드 · 숫자(레벨) ── */
 const HG_CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const HG_JUNG=['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅗㅏ','ㅗㅐ','ㅗㅣ','ㅛ','ㅜ','ㅜㅓ','ㅜㅔ','ㅜㅣ','ㅠ','ㅡ','ㅡㅣ','ㅣ'];
