@@ -1,19 +1,16 @@
-# source: tftactics.gg · 2026-12-10
+# source: tftactics.gg · 2026-12-11
 S | Beach Pop Juggernauts | Olaf, Taric, Graves, Vayne, Yorick, Zac, Pyke, Twisted_fate
 S | Beach Pop Swiftstrikers | Taric, Ziggs, Annie, Ashe, Lulu, Syndra, Yorick, Zac
 S | Choreography Slayers | Kayn, Camille, Amumu, Briar, Viego, Yasuo, Yone, Nidalee
 S | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
+S | EDM Bodyguards | Kennen, Lillia, Nasus, Jax, Seraphine, Ksante, Leona, Vi
 S | Hyperpop Arcanists | Kobuko, Ziggs, Lulu, Seraphine, Tristana, Swain, Garen, Teemo
-S | KDA Prodigies | Lillia, Neeko, Gragas, Seraphine, Ekko, Evelynn, Leona, Akali_kda
 S | Pentakill Swiftstrikers | Olaf, Bard, Galio, Swain, Kayle, Locke, Mel, Yorick
 S | Synthwave Choreographers | Lucian, Galio, Ksante, Swain, Ahri, Garen, Leona, Mel
-S | Lifeguard on Duty | Taric, Zoe, Ashe, Renekton, Swain, Graves, Zac, Taliyah
-A | Composer Prodigies | Lux, Braum, Ekko, Malzahar, Alune, Dr_mundo, Baron_nashor
-A | Jazz Hitmakers | Annie, Lucian, Braum, Galio, Jinx, Mel, Shyvana, Yuumi
-A | Pentakill Trickshots | Gnar, Braum, Draven, Kaisa, Viego, Yone, Yorick, Twisted_fate
+A | KDA Prodigies | Lillia, Neeko, Gragas, Seraphine, Ekko, Evelynn, Leona, Akali_kda
 A | Beach Pop Choreographers | Taric, Viego, Syndra, Ahri, Garen, Yone, Zac, Nidalee
 A | Beach Pop Renegades | Taric, Illaoi, Renekton, Graves, Yuumi, Zac, Pyke, Taliyah
-A | EDM Bodyguards | Kennen, Lillia, Nasus, Jax, Seraphine, Ksante, Leona, Vi
+A | Composer Prodigies | Lux, Braum, Ekko, Malzahar, Alune, Dr_mundo, Baron_nashor
 A | EDM Swiftstrikers | Yunara, Ziggs, Annie, Jax, Seraphine, Tibbers, Alistar, Vi
 A | Gu Feng Hitmaker | Alistar, Alune, Wukong, Xayah, Dr_mundo, Janna, Lee_sin, Miss_fortune
 A | Heartsteel | Kayn, Sett, Ezreal, Ksante, Alune, Leona, Yone, Aphelios
@@ -22,12 +19,14 @@ A | Heartsteel Slayers | Kayn, Camille, Briar, Ksante, Viego, Garen, Yasuo, Yone
 A | Illbeats Trickshots | Illaoi, Braum, Draven, Ekko, Yorick, Yuumi, Zac, Twisted_fate
 A | Ionic Spark Hitmakers | Elise, Yunara, Lucian, Galio, Jinx, Shyvana, Gwen, Nunu
 A | Ionic Spark Renegades | Elise, Olaf, Annie, Swain, Aurora, Shyvana, Gwen, Pyke
+A | Jazz Hitmakers | Annie, Lucian, Braum, Galio, Jinx, Mel, Shyvana, Yuumi
 A | Jazz Renegades | Bard, Galio, Swain, Alistar, Aurora, Locke, Mel, Pyke
 A | Jazz Swiftstrikers | Kobuko, Sett, Ziggs, Swain, Galio, Bard, Shyvana, Nunu
 A | KDA Choreographers | Lillia, Gragas, Evelynn, Kaisa, Ahri, Garen, Leona, Akali_kda
 A | KDA Trickshots | Lillia, Gragas, Samira, Braum, Draven, Kaisa, Leona, Twisted_fate
 A | Pentakill | Gnar, Olaf, Karthus, Viego, Garen, Kayle, Yorick, Mordekaiser
 A | Pentakill Arcanists | Olaf, Sett, Annie, Gragas, Karthus, Mel, Yorick, Vladimir
+A | Pentakill Trickshots | Gnar, Braum, Draven, Kaisa, Viego, Yone, Yorick, Twisted_fate
 A | R&B Arcanists | Annie, Swain, Alistar, Mel, Thresh, Yorick, Rell, Vladimir
 A | Rock Swiftstrikers | Olaf, Taric, Graves, Kayle, Locke, Yorick, Zac, Pyke
 A | Rock Trickshots | Olaf, Varus, Camille, Swain, Locke, Vayne, Yorick, Pyke
@@ -37,5 +36,6 @@ A | Axe Crescendo | Olaf, Taric, Annie, Karthus, Graves, Yorick, Zac, Vi
 A | Bite Marks | Elise, Annie, Swain, Tibbers, Aurora, Jinx, Shyvana, Gwen
 A | Dancin' n' Prancin' | Lillia, Neeko, Gragas, Ekko, Evelynn, Ahri, Leona, Akali_kda
 A | He's Electric | Kennen, Lillia, Jax, Nasus, Ekko, Ksante, Senna, Leona
+A | Lifeguard on Duty | Taric, Zoe, Ashe, Renekton, Swain, Graves, Zac, Taliyah
 A | Punch Line | Kayn, Sett, Ezreal, Ksante, Alune, Leona, Yone, Aphelios
 A | Tibbers! I Can't See the Stage | Elise, Annie, Ksante, Tibbers, Aurora, Jinx, Shyvana, Gwen
