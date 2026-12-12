@@ -1,13 +1,13 @@
-# source: tftactics.gg · 2026-12-11
+# source: tftactics.gg · 2026-12-12
 S | Beach Pop Juggernauts | Olaf, Taric, Graves, Vayne, Yorick, Zac, Pyke, Twisted_fate
 S | Beach Pop Swiftstrikers | Taric, Ziggs, Annie, Ashe, Lulu, Syndra, Yorick, Zac
-S | Choreography Slayers | Kayn, Camille, Amumu, Briar, Viego, Yasuo, Yone, Nidalee
 S | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
 S | EDM Bodyguards | Kennen, Lillia, Nasus, Jax, Seraphine, Ksante, Leona, Vi
-S | Hyperpop Arcanists | Kobuko, Ziggs, Lulu, Seraphine, Tristana, Swain, Garen, Teemo
 S | Pentakill Swiftstrikers | Olaf, Bard, Galio, Swain, Kayle, Locke, Mel, Yorick
-S | Synthwave Choreographers | Lucian, Galio, Ksante, Swain, Ahri, Garen, Leona, Mel
+A | Choreography Slayers | Kayn, Camille, Amumu, Briar, Viego, Yasuo, Yone, Nidalee
+A | Hyperpop Arcanists | Kobuko, Ziggs, Lulu, Seraphine, Tristana, Swain, Garen, Teemo
 A | KDA Prodigies | Lillia, Neeko, Gragas, Seraphine, Ekko, Evelynn, Leona, Akali_kda
+A | Synthwave Choreographers | Lucian, Galio, Ksante, Swain, Ahri, Garen, Leona, Mel
 A | Beach Pop Choreographers | Taric, Viego, Syndra, Ahri, Garen, Yone, Zac, Nidalee
 A | Beach Pop Renegades | Taric, Illaoi, Renekton, Graves, Yuumi, Zac, Pyke, Taliyah
 A | Composer Prodigies | Lux, Braum, Ekko, Malzahar, Alune, Dr_mundo, Baron_nashor
@@ -17,7 +17,7 @@ A | Heartsteel | Kayn, Sett, Ezreal, Ksante, Alune, Leona, Yone, Aphelios
 A | Heartsteel Managers | Lux, Ekko, Ksante, Malzahar, Alune, Leona, Aphelios, Dr_mundo
 A | Heartsteel Slayers | Kayn, Camille, Briar, Ksante, Viego, Garen, Yasuo, Yone
 A | Illbeats Trickshots | Illaoi, Braum, Draven, Ekko, Yorick, Yuumi, Zac, Twisted_fate
-A | Ionic Spark Hitmakers | Elise, Yunara, Lucian, Galio, Jinx, Shyvana, Gwen, Nunu
+A | Ionic Spark Hitmakers | Elise, Annie, Tibbers, Aurora, Jinx, Shyvana, Gwen, Miss_fortune
 A | Ionic Spark Renegades | Elise, Olaf, Annie, Swain, Aurora, Shyvana, Gwen, Pyke
 A | Jazz Hitmakers | Annie, Lucian, Braum, Galio, Jinx, Mel, Shyvana, Yuumi
 A | Jazz Renegades | Bard, Galio, Swain, Alistar, Aurora, Locke, Mel, Pyke
