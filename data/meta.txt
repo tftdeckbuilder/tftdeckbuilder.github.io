@@ -1,9 +1,9 @@
-# source: tftactics.gg · 2026-12-14
-S | Beach Pop Juggernauts | Olaf, Taric, Graves, Vayne, Yorick, Zac, Pyke, Twisted_fate
+# source: tftactics.gg · 2026-12-15
 S | Beach Pop Swiftstrikers | Taric, Ziggs, Annie, Ashe, Lulu, Syndra, Yorick, Zac
 S | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
 S | EDM Bodyguards | Kennen, Lillia, Nasus, Jax, Seraphine, Ksante, Leona, Vi
 S | Pentakill Swiftstrikers | Olaf, Bard, Galio, Swain, Kayle, Locke, Mel, Yorick
+A | Beach Pop Juggernauts | Olaf, Taric, Graves, Vayne, Yorick, Zac, Pyke, Twisted_fate
 A | Choreography Slayers | Kayn, Camille, Amumu, Briar, Viego, Yasuo, Yone, Nidalee
 A | Hyperpop Arcanists | Kobuko, Ziggs, Lulu, Seraphine, Tristana, Swain, Garen, Teemo
 A | KDA Prodigies | Lillia, Neeko, Gragas, Seraphine, Ekko, Evelynn, Leona, Akali_kda
