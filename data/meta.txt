@@ -1,4 +1,4 @@
-# source: tftactics.gg · 2026-12-15
+# source: tftactics.gg · 2026-12-16
 S | Beach Pop Swiftstrikers | Taric, Ziggs, Annie, Ashe, Lulu, Syndra, Yorick, Zac
 S | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
 S | EDM Bodyguards | Kennen, Lillia, Nasus, Jax, Seraphine, Ksante, Leona, Vi
