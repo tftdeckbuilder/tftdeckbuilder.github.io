@@ -1,12 +1,12 @@
-# source: tftactics.gg · 2026-12-18
+# source: tftactics.gg · 2026-12-19
 S | Beach Pop Juggernauts | Olaf, Taric, Graves, Vayne, Yorick, Zac, Pyke, Twisted_fate
 S | Beach Pop Swiftstrikers | Taric, Ziggs, Annie, Ashe, Lulu, Syndra, Yorick, Zac
-S | EDM Bodyguards | Kennen, Lillia, Nasus, Jax, Seraphine, Ksante, Leona, Vi
+S | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
 S | Illbeats Trickshots | Olaf, Illaoi, Braum, Draven, Kaisa, Swain, Vayne, Twisted_fate
+S | Pentakill Swiftstrikers | Olaf, Bard, Galio, Swain, Kayle, Locke, Mel, Yorick
 S | Synthwave Choreographers | Lucian, Galio, Ksante, Illaoi, Ahri, Garen, Leona, Yuumi
 S | True Damage Renegades | Kennen, Gragas, Qiyana, Evelynn, Ekko, Ksante, Aurora, Graves
-A | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
-A | Pentakill Swiftstrikers | Olaf, Bard, Galio, Swain, Kayle, Locke, Mel, Yorick
+A | EDM Bodyguards | Kennen, Lillia, Nasus, Jax, Seraphine, Ksante, Leona, Vi
 A | Beach Pop Choreographers | Taric, Viego, Syndra, Ahri, Garen, Yone, Zac, Nidalee
 A | Beach Pop Renegades | Taric, Illaoi, Renekton, Graves, Yuumi, Zac, Pyke, Taliyah
 A | Choreography Slayers | Kayn, Camille, Amumu, Briar, Viego, Yasuo, Yone, Nidalee
