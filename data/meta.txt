@@ -1,4 +1,4 @@
-# source: tftactics.gg · 2026-12-23
+# source: tftactics.gg · 2026-12-24
 S | Beach Pop Swiftstrikers | Taric, Ziggs, Annie, Ashe, Lulu, Syndra, Yorick, Zac
 S | Classical Encore | Lucian, Nasus, Galio, Ksante, Jhin, Mel, Thresh, Vladimir
 S | Illbeats Trickshots | Olaf, Illaoi, Braum, Draven, Kaisa, Swain, Vayne, Twisted_fate
